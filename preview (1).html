@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nitten Chechi | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f8f4;
+    color: #183b32;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* Background decoration */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    background: #b7dfc9;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .35;
+    top: -150px;
+    right: -150px;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: #d9c9a5;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .25;
+    bottom: -100px;
+    left: -100px;
+    z-index: -1;
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 9%;
+    position: sticky;
+    top: 12px;
+    margin: 12px auto;
+    width: 94%;
+    z-index: 100;
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(15px);
+    border: 1px solid #d8e8dc;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px #183b3210;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #176b4c;
+    letter-spacing: 1px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #315c4d;
+    margin-left: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #159765;
+}
+
+/* Hero section */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 12%;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 760px;
+    animation: appear 1s ease;
+}
+
+.tag {
+    display: inline-block;
+    color: #176b4c;
+    background: #dff1e5;
+    border: 1px solid #b8ddc5;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.15;
+    margin: 25px 0;
+    color: #183b32;
+}
+
+.hero h1 span {
+    color: #21845d;
+}
+
+.hero p {
+    color: #627b70;
+    font-size: 18px;
+    max-width: 600px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg,#176b4c,#35a477);
+    color: white;
+    border: 1px solid #176b4c;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 8px 20px #176b4c30;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px #176b4c45;
+}
+
+/* Sections */
+
+section {
+    padding: 85px 12%;
+}
+
+.section-box {
+    background: rgba(255,255,255,.85);
+    border: 1px solid #d8e8dc;
+    border-radius: 25px;
+    padding: 45px;
+    box-shadow: 0 12px 35px #183b320b;
+    transition: .3s;
+}
+
+.section-title {
+    font-size: 36px;
+    color: #183b32;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #82958b;
+    margin-bottom: 30px;
+}
+
+/* About */
+
+.about-text {
+    max-width: 850px;
+    color: #587066;
+    font-size: 16px;
+}
+
+/* Skills */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 22px;
+}
+
+.skill {
+    background: linear-gradient(145deg,#ffffff,#f0f8f2);
+    padding: 28px;
+    border: 1px solid #cfe3d5;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px #183b3209;
+    transition: .35s;
+    position: relative;
+    overflow: hidden;
+}
+
+.skill::before {
+    content: "";
+    position: absolute;
+    height: 4px;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: linear-gradient(90deg,#176b4c,#a8d7b7);
+}
+
+.skill:hover {
+    transform: translateY(-9px);
+    border-color: #75b993;
+    box-shadow: 0 15px 30px #176b4c18;
+}
+
+.skill h3 {
+    color: #21845d;
+    margin-bottom: 10px;
+}
+
+.skill p {
+    color: #71867b;
+    font-size: 14px;
+}
+
+/* Education */
+
+.education-card {
+    background: linear-gradient(135deg,#edf7ef,#ffffff);
+    padding: 30px;
+    border: 1px solid #bcdcc7;
+    border-left: 6px solid #21845d;
+    border-radius: 15px;
+    max-width: 700px;
+    box-shadow: 0 8px 25px #183b3210;
+    transition: .3s;
+}
+
+.education-card:hover {
+    transform: translateX(7px);
+}
+
+.education-card h3 {
+    color: #176b4c;
+    margin-bottom: 10px;
+}
+
+.education-card p {
+    color: #71867b;
+}
+
+/* Contact */
+
+.contact {
+    text-align: center;
+    background: linear-gradient(135deg,#153e32,#216c4e);
+    color: white;
+    border-radius: 28px;
+    margin: 40px 5%;
+    padding: 75px 12%;
+    border: 1px solid #7db99a;
+    box-shadow: 0 15px 40px #153e3230;
+}
+
+.contact .section-title {
+    color: white;
+}
+
+.contact p {
+    color: #d4e9dc;
+    margin-top: 12px;
+}
+
+.contact .btn {
+    background: white;
+    color: #176b4c;
+    border-color: white;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #71867b;
+    font-size: 13px;
+    border-top: 1px solid #d8e8dc;
+}
+
+/* Animation */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:700px) {
+    nav {
+        padding: 15px;
+        width: 96%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 11px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .hero {
+        padding: 65px 7%;
+        min-height: 75vh;
+    }
+
+    section {
+        padding: 45px 6%;
+    }
+
+    .section-box {
+        padding: 25px;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+
+    .contact {
+        margin: 20px 3%;
+        padding: 55px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">NITTEN.</div>
+    <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <div class="tag">STUDENT | EDUCATION | TECHNOLOGY</div>
+
+        <h1>Hello, I'm<br>
+        <span>Nitten Chechi.</span></h1>
+
+        <p>
+            A B.Ed. graduate passionate about education,
+            technology and continuous learning.
+            Learning today, creating tomorrow.
+        </p>
+
+        <a href="#about" class="btn">Discover My Journey →</a>
+    </div>
+</header>
+
+<section id="about">
+    <div class="section-box">
+        <h2 class="section-title">About Me</h2>
+        <p class="subtitle">Get to know me</p>
+
+        <div class="about-text">
+            I am a graduate with a B.Ed. degree and have a
+            keen interest in education and technology.
+
+            <br><br>
+
+            I have skills in Python, HTML, CSS, communication
+            and time management.
+
+            <br><br>
+
+            I am a quick learner who enjoys exploring new
+            opportunities and developing new skills.
+
+            <br><br>
+
+            My goal is to continuously grow, gain knowledge
+            and use my abilities to make a positive impact.
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <div class="section-box">
+        <h2 class="section-title">My Skills</h2>
+        <p class="subtitle">
+            A combination of technical and interpersonal skills.
+        </p>
+
+        <div class="skills-grid">
+
+            <div class="skill">
+                <h3>Python</h3>
+                <p>Programming and problem-solving fundamentals.</p>
+            </div>
+
+            <div class="skill">
+                <h3>HTML</h3>
+                <p>Building structured web pages.</p>
+            </div>
+
+            <div class="skill">
+                <h3>CSS</h3>
+                <p>Designing attractive and responsive interfaces.</p>
+            </div>
+
+            <div class="skill">
+                <h3>Communication</h3>
+                <p>Expressing ideas and collaborating effectively.</p>
+            </div>
+
+            <div class="skill">
+                <h3>Time Management</h3>
+                <p>Organizing tasks and managing priorities.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="education">
+    <div class="section-box">
+        <h2 class="section-title">Education</h2>
+        <p class="subtitle">My academic background</p>
+
+        <div class="education-card">
+            <h3>Bachelor of Education (B.Ed.)</h3>
+            <p>Graduate</p>
+            <p>Field of interest: Education and Technology</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="contact">
+        <h2 class="section-title">Let's Connect</h2>
+
+        <p>
+            I'm always interested in learning, collaboration
+            and exploring new opportunities.
+        </p>
+
+        <a href="mailto:" class="btn">Get in Touch</a>
+
+        <p>Based in India 🇮🇳</p>
+    </div>
+</section>
+
+<footer>
+    © 2026 Nitten Chechi. All Rights Reserved.
+</footer>
+
+</body>
+</html>
